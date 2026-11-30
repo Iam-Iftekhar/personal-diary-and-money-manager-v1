@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F2EA" />
+    <title>Ifty — Personal Life Notebook</title>
+    <script>
+      // Resolve the theme before first paint so the page never flashes.
+      // ?theme=light|dark addresses one appearance explicitly; used by the
+      // review screenshots and by anyone sharing a specific view.
+      try {
+        var forced = new URLSearchParams(window.location.search).get('theme');
+        var stored = localStorage.getItem('ifty.theme');
+        var dark = forced
+          ? forced === 'dark'
+          : stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

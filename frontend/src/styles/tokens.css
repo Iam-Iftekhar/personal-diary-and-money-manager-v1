@@ -1,0 +1,61 @@
+/*
+ * Palette. The brand accents (ochre/sage) are drawn for rules, marks and
+ * fills; body-sized text on paper uses the deeper *-text variants so every
+ * pair clears WCAG AA 4.5:1. scripts/check-contrast.mjs measures these values
+ * from this file.
+ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f6f2ea;
+  --surface: #fcfaf5;
+  --sunk: #efe9dc;
+
+  --ink: #1c1b17;
+  --ink-soft: #3b3932;
+  --muted: #6f6a5f;
+
+  --rule: #e2dacb;
+  --rule-strong: #cfc4b0;
+  /* Control boundaries (inputs, secondary buttons) must clear 3:1. */
+  --field-line: #8c8272;
+
+  --ochre: #a4663a;
+  --ochre-text: #95582d;
+  --ochre-soft: #f0e2d6;
+
+  --sage: #5f7a62;
+  --sage-text: #51694f;
+
+  --teal: #1f5459;
+  --danger: #a33a32;
+  --focus: #95582d;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #131311;
+  --surface: #1b1b18;
+  --sunk: #0e0e0c;
+
+  --ink: #ede7db;
+  --ink-soft: #cfc8ba;
+  --muted: #9a9488;
+
+  --rule: #2e2d28;
+  --rule-strong: #423f37;
+  --field-line: #6b665c;
+
+  --ochre: #c98a55;
+  --ochre-text: #c98a55;
+  --ochre-soft: #2a211a;
+
+  --sage: #8fa98f;
+  --sage-text: #8fa98f;
+
+  --teal: #6fa9a8;
+  --danger: #d97064;
+  --focus: #c98a55;
+}
